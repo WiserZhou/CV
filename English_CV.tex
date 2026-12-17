@@ -1,41 +1,33 @@
 \documentclass[10pt, letterpaper]{article}
 
-% Packages:
+% Page layout
 \usepackage[
-    ignoreheadfoot, % set margins without considering header and footer
-    top=2 cm, % seperation between body and page edge from the top
-    bottom=2 cm, % seperation between body and page edge from the bottom
-    left=2 cm, % seperation between body and page edge from the left
-    right=2 cm, % seperation between body and page edge from the right
-    footskip=1.0 cm, % seperation between body and footer
-    % showframe % for debugging 
-]{geometry} % for adjusting page geometry
-\usepackage{titlesec} % for customizing section titles
-\usepackage{tabularx} % for making tables with fixed width columns
-\usepackage{array} % tabularx requires this
-\usepackage[dvipsnames]{xcolor} % for coloring text
-\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
-\usepackage{enumitem} % for customizing lists
-\usepackage{fontawesome5} % for using icons
-\usepackage{amsmath} % for math
-\usepackage[
-    pdftitle={Yufan Zhou's CV},
-    pdfauthor={Yufan Zhou},
-    pdfcreator={LaTeX with RenderCV},
-    colorlinks=true,
-    urlcolor=primaryColor
-]{hyperref} % for links, metadata and bookmarks
-\usepackage[pscoord]{eso-pic} % for floating text on the page
-\usepackage{calc} % for calculating lengths
-\usepackage{bookmark} % for bookmarks
-\usepackage{lastpage} % for getting the total number of pages
-\usepackage{changepage} % for one column entries (adjustwidth environment)
-\usepackage{paracol} % for two and three column entries
-\usepackage{ifthen} % for conditional statements
-\usepackage{needspace} % for avoiding page brake right after the section title
-\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+    ignoreheadfoot,
+    top=1.65cm,
+    bottom=1.65cm,
+    left=1.65cm,
+    right=1.65cm,
+    footskip=0.6cm
+]{geometry}
 
-% Ensure that generate pdf is machine readable/ATS parsable:
+% Core packages
+\usepackage{array}
+\usepackage{calc}
+\usepackage{changepage}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{iftex}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{paracol}
+\usepackage{tabularx}
+\usepackage{titlesec}
+
+% ATS-friendly PDF output
 \ifPDFTeX
     \input{glyphtounicode}
     \pdfgentounicode=1
@@ -46,331 +38,328 @@
 
 \usepackage{charter}
 
-% Some settings:
+% Colors
+\definecolor{primaryColor}{RGB}{18, 42, 72}
+\definecolor{textGray}{RGB}{72, 72, 72}
+\definecolor{ruleGray}{RGB}{190, 198, 207}
+
+\hypersetup{
+    pdftitle={Yufan Zhou's CV},
+    pdfauthor={Yufan Zhou},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+}
+
+% Global formatting
 \raggedright
-\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
-\pagestyle{empty} % no header or footer
-\setcounter{secnumdepth}{0} % no section numbering
-\setlength{\parindent}{0pt} % no indentation
-\setlength{\topskip}{0pt} % no top skip
-\setlength{\columnsep}{0.15cm} % set column seperation
-\pagenumbering{gobble} % no page numbering
+\pagestyle{empty}
+\pagenumbering{gobble}
+\setcounter{secnumdepth}{0}
+\setlength{\columnsep}{0.2cm}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
 
-\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titleformat{\section}
+    {\needspace{4\baselineskip}\color{primaryColor}\bfseries\large\scshape}
+    {}
+    {0pt}
+    {}
+    [\vspace{2pt}{\color{ruleGray}\titlerule[0.7pt]}]
 
-\titlespacing{\section}{
-    % left space:
-    -1pt
-}{
-    % top space:
-    0.3 cm
-}{
-    % bottom space:
-    0.2 cm
-} % section title spacing
+\titlespacing{\section}{0pt}{0.28cm}{0.16cm}
 
-\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\renewcommand\labelitemi{\textcolor{primaryColor}{$\vcenter{\hbox{\small$\bullet$}}$}}
+
 \newenvironment{highlights}{
     \begin{itemize}[
-        topsep=0.10 cm,
-        parsep=0.10 cm,
+        topsep=0.04cm,
+        parsep=0.02cm,
         partopsep=0pt,
-        itemsep=0pt,
-        leftmargin=0 cm + 10pt
+        itemsep=0.02cm,
+        leftmargin=0.36cm
     ]
 }{
     \end{itemize}
-} % new environment for highlights
-
-
-\newenvironment{highlightsforbulletentries}{
-    \begin{itemize}[
-        topsep=0.10 cm,
-        parsep=0.10 cm,
-        partopsep=0pt,
-        itemsep=0pt,
-        leftmargin=10pt
-    ]
-}{
-    \end{itemize}
-} % new environment for highlights for bullet entries
+}
 
 \newenvironment{onecolentry}{
-    \begin{adjustwidth}{
-        0 cm + 0.00001 cm
-    }{
-        0 cm + 0.00001 cm
-    }
+    \begin{adjustwidth}{0.00001cm}{0.00001cm}
 }{
     \end{adjustwidth}
-} % new environment for one column entries
+}
 
 \newenvironment{twocolentry}[2][]{
     \onecolentry
     \def\secondColumn{#2}
-    \setcolumnwidth{\fill, 4.5 cm}
+    \setcolumnwidth{\fill, 4.1cm}
     \begin{paracol}{2}
 }{
-    \switchcolumn \raggedleft \secondColumn
+    \switchcolumn
+    \raggedleft
+    \small\color{textGray}\secondColumn
     \end{paracol}
     \endonecolentry
-} % new environment for two column entries
-
-\newenvironment{threecolentry}[3][]{
-    \onecolentry
-    \def\thirdColumn{#3}
-    \setcolumnwidth{, \fill, 4.5 cm}
-    \begin{paracol}{3}
-    {\raggedright #2} \switchcolumn
-}{
-    \switchcolumn \raggedleft \thirdColumn
-    \end{paracol}
-    \endonecolentry
-} % new environment for three column entries
+}
 
 \newenvironment{header}{
-    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+    \setlength{\topsep}{0pt}
+    \par\kern\topsep
+    \centering
 }{
     \par\kern\topsep
-} % new environment for the header
+}
 
-\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
-  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
-    \put(
-        \LenToUnit{\paperwidth-2 cm-0 cm+0.05cm},
-        \LenToUnit{\paperheight-1.0 cm}
-    ){\vtop{{\null}\makebox[0pt][c]{
-        \small\color{gray}\textit{Last updated in September 2024}\hspace{\widthof{Last updated in September 2024}}
-    }}}%
-  }%
-}%
-
-% save the original href command in a new command:
-\let\hrefWithoutArrow\href
-
-% new command for external links:
-
+\newcommand{\hrefWithoutArrow}[2]{\href{#1}{#2}}
+\newcommand{\contactSep}{\hspace{0.35em}{\color{ruleGray}|}\hspace{0.35em}}
+\newcommand{\contactItem}[2]{\mbox{\textcolor{primaryColor}{#1}\hspace{0.22em}#2}}
+\newcommand{\entrySpace}{\vspace{0.14cm}}
+\newcommand{\blockSpace}{\vspace{0.22cm}}
 
 \begin{document}
-    \newcommand{\AND}{\unskip
-        \cleaders\copy\ANDbox\hskip\wd\ANDbox
-        \ignorespaces
-    }
-    \newsavebox\ANDbox
-    \sbox\ANDbox{$|$}
-
     \begin{header}
-        \fontsize{25 pt}{25 pt}\selectfont Yufan Zhou
+        {\fontsize{25pt}{25pt}\selectfont\bfseries Yufan Zhou}
 
-        \vspace{5 pt}
+        \vspace{4pt}
 
-        \normalsize
-        \mbox{China}%
-        \kern 5.0 pt%
-        \AND%
-        \kern 5.0 pt%
-        \mbox{\hrefWithoutArrow{mailto:2022211917@stu.hit.edu.cn}{2022211917@stu.hit.edu.cn}}%
-        \kern 5.0 pt%
-        \AND%
-        \kern 5.0 pt%
-        \mbox{\hrefWithoutArrow{tel:+86 198-198-25480}{19819825480}}%
-        \kern 5.0 pt%
-        \AND%
-        \kern 5.0 pt%
-        \mbox{\hrefWithoutArrow{https://wiserzhou.github.io/}{wiserzhou.github.io}}%
-        \kern 5.0 pt%
-        \AND%
-        \kern 5.0 pt%
-        \mbox{\hrefWithoutArrow{https://github.com/WiserZhou}{github.com/WiserZhou}}%
+        \small
+        \contactItem{\faIcon{map-marker-alt}}{China}
+        \contactSep
+        \contactItem{\faIcon{envelope}}{\hrefWithoutArrow{mailto:wiserzyf@gmail.com}{wiserzyf@gmail.com}}
+        \contactSep
+        \contactItem{\faIcon{phone}}{\hrefWithoutArrow{tel:+8619819825480}{+86 198 1982 5480}}
+        \contactSep
+        \contactItem{\faIcon{globe}}{\hrefWithoutArrow{https://wiserzhou.github.io/}{wiserzhou.github.io}}
+        \contactSep
+        \contactItem{\faIcon{github}}{\hrefWithoutArrow{https://github.com/WiserZhou}{github.com/WiserZhou}}
     \end{header}
 
-    \vspace{5 pt - 0.3 cm}
+    \vspace{0.08cm}
 
     \section{Education}
 
-        \begin{twocolentry}{
-            Sept. 2022 – Jun. 2026
-        }
-            \textbf{Harbin Institute of Technology}, BE in Software Engineering \end{twocolentry}
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}  
-                \item GPA: 3.97/4.0; Rank: 1/231
-                \item \textbf{Technical Skills:}  Python; Java; C/C++; PyTorch; Software Development; Linux
-            \end{highlights}
-        \end{onecolentry}
+    \begin{twocolentry}{Sep. 2026 -- Aug. 2030}
+        \textbf{The University of Hong Kong}, Incoming Ph.D. Student, School of Computing and Data Science (CDS)
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Four-year Ph.D. programme; advisor: Prof. Difan Zou
+            \item Research interests: 2D/3D generative vision, 3D generation and reconstruction, object-centric perception, robotic perception, and world models
+        \end{highlights}
+    \end{onecolentry}
+
+    \blockSpace
+
+    \begin{twocolentry}{Sep. 2022 -- Jun. 2026}
+        \textbf{Harbin Institute of Technology}, B.E. in Software Engineering
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item GPA: 94.77/100; Rank: 2/231
+            \item \textbf{Technical Skills:} Python, Java, C/C++, PyTorch, Linux, Software Development
+        \end{highlights}
+    \end{onecolentry}
 
     \section{Research Experience}
 
-        
-        \begin{twocolentry}{
-            May. 2024 – Aug. 2024
-        }
-            \textbf{Visiting Student}, Westlake University, ENCODE LAB\end{twocolentry}
+    \begin{twocolentry}{May 2024 -- Nov. 2024}
+        \textbf{Research Intern}, ENCODE Lab, Westlake University, advised by Huan Wang
+    \end{twocolentry}
 
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Conducted primary research in the field of Generative AI, with a focus on image generation, contributed to advancements in personalization, dataset generation for knowledge distillation, dataset expansion, and the blending of concepts. Additionally, I explored the application of AI-driven creativity in 3D generation, video production, and virtual world creation.
-            \end{highlights}
-        \end{onecolentry}
+    \entrySpace
 
-        \vspace{0.2 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Worked on generative image synthesis, with a focus on personalization, synthetic data construction for distillation, scalable data expansion, and concept blending.
+        \end{highlights}
+    \end{onecolentry}
 
-        \begin{twocolentry}{
-            Sep. 2024 – Nov. 2024
-        }
-            \textbf{Visiting Student}, Shanghai Jiao Tong University, EPIC LAB\end{twocolentry}
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Mainly engaged in research on adversarial attacks and data pruning.
-            \end{highlights}
-        \end{onecolentry}
+    \blockSpace
+
+    \begin{twocolentry}{Mar. 2025 -- Jun. 2025}
+        \textbf{Research Intern}, VAST, HKU MMLab, advised by Yan-Pei Cao \& Xihui Liu
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Researched part-aware 3D generation, focusing on semantic part decomposition, structural cohesion, and controllable multi-part 3D asset synthesis.
+        \end{highlights}
+    \end{onecolentry}
+
+    \blockSpace
+
+    \begin{twocolentry}{Jul. 2025 -- Oct. 2025}
+        \textbf{Research Intern}, NTU MMLab, advised by Xingang Pan
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Developed 3D generation and reconstruction pipelines for 6D pose estimation, connecting generative priors, geometric correspondence, and object pose recovery.
+        \end{highlights}
+    \end{onecolentry}
 
     \section{Publications}
-        
-        \begin{samepage}
-            \begin{twocolentry}{
-               ICLR 2025 (under review) \\
-            Score:8 6 6 Top:7.3 percent
-            }
-                \textbf{Masked Temporal Interpolation Diffusion for Procedure Planning in Instructional Videos}
-            \end{twocolentry}
 
-            \vspace{0.10 cm}
-            
-            \begin{onecolentry}
+    \begin{onecolentry}
+        \small\textit{* Equal contribution.}
+    \end{onecolentry}
 
-                \mbox{\textbf{\textit{Yufan Zhou}}}, \mbox{Zhaobo Qi}, \mbox{Lingshuai Lin}, et.al
+    \begin{twocolentry}{Submitted to NeurIPS 2026}
+        \textbf{Volume Pose Transformer: Object-Centric Dense Correspondence for 6D Pose Estimation}
+    \end{twocolentry}
 
-                \vspace{0.10 cm}
-            \begin{highlights}
-            
-                \item Proposed a latent space temporal interpolation module to generate intermediate latent features, enhancing visual supervision with richer mid-state details for task-specific end-to-end training. Additionally, we introduce a task-adaptive masked proximity loss to improve temporal coherence, prioritize accurate reasoning near start and end states, and filter out irrelevant action predictions for contextually aware sequences.
-            \end{highlights}
-        
-        \end{onecolentry}
-        \end{samepage}
+    \entrySpace
 
-    \section{Projects}
+    \begin{onecolentry}
+        \mbox{\textbf{\textit{Yufan Zhou}}}, \mbox{Yushi Lan}, \mbox{Yongwei Chen}, \mbox{Xudong Xu}, \mbox{Minghan Zhu}, \mbox{Xingang Pan}
 
+        \entrySpace
 
+        \begin{highlights}
+            \item Proposed an object-centric 6D pose estimation framework that predicts dense UV projection fields over normalized 3D voxel volumes, reformulating pose recovery as geometric solving from dense 3D--2D correspondences.
+            \item Designed a volumetric correspondence predictor that fuses 3D object priors with image features, using visibility supervision, full-cube UV supervision, and coverage regularization for globally consistent pose recovery.
+        \end{highlights}
+    \end{onecolentry}
 
+    \blockSpace
 
-        \begin{twocolentry}{
-            \href{https://github.com/WiserZhou/QA-question}{QA-question}
-        }
-            \textbf{LLM agent for Virtual Digital Person}\end{twocolentry}
+    \begin{twocolentry}{SIGGRAPH Asia 2025}
+        \textbf{OmniPart: Part-Aware 3D Generation with Semantic Decoupling and Structural Cohesion}
+    \end{twocolentry}
 
+    \entrySpace
 
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Developed an LLM-powered agent software that allows users to ask questions about travel experiences in specific cities. The agent provides professional and well-informed answers and presents them through a dramatic animated virtual digital person who teaches and explains the content in an engaging manner. The software offers both Vue.js and Android interfaces, utilizing the Baichuan-2 model along with Retrieval-Augmented Generation (RAG) technology to deliver dynamic context-aware responses.
-                \item Tools Used: Python, PyTorch, Vue, JavaScript
-            \end{highlights}
-        \end{onecolentry}
+    \begin{onecolentry}
+        \mbox{Yunhan Yang*}, \mbox{\textbf{\textit{Yufan Zhou*}}}, \mbox{Yuan-Chen Guo}, \mbox{Zi-Xin Zou}, \mbox{Yukun Huang}, \mbox{Ying-Tian Liu}, \mbox{Hao Xu}, \mbox{Ding Liang}, \mbox{Yan-Pei Cao}, \mbox{Xihui Liu}
 
+        \entrySpace
 
+        \begin{highlights}
+            \item Proposed a two-stage part-aware 3D generation framework that decouples part semantics while preserving structural cohesion across components.
+            \item Designed an autoregressive part layout planner and a spatially conditioned latent generation module for controllable, coherent multi-part object synthesis.
+        \end{highlights}
+    \end{onecolentry}
 
-       \vspace{0.10 cm}
- \begin{twocolentry}{
-            \href{https://github.com/WiserZhou/AccessibilityService}{AutoDroid}
-        }
-            \textbf{AutoDroid for AccessibilityService}\end{twocolentry}
+    \blockSpace
 
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item AutoDroid is an intelligent smartphone automation assistant that uses large language models and accessibility services to automate tasks across any app, focusing on privacy protection, ease of use for disabled users, and optimizing system performance through innovative interface design, knowledge integration, and request efficiency.
-                \item Tools Used: Java, XML, Android
-            \end{highlights}
-            
-        \end{onecolentry}
-\vspace{0.10 cm}
-        \begin{twocolentry}{
-            \href{https://github.com/WiserZhou/Simple-Paging-Browser-Framework}{Paging-Browser}
-        }
-            \textbf{Simple Paging Browser Framework}\end{twocolentry}
+    \begin{twocolentry}{NeurIPS 2025 Workshop GenProCC (Oral)}
+        \textbf{FreeBlend: Feedback-driven Latent Interpolation Diffusion for Concept Blending}
+    \end{twocolentry}
 
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Focused on developing a simple, pagination-based browser using the Qt framework, including web browsing, bookmark management, and special effects handling. 
-                \item Tools Used: Qt, C++, MySQL
-            \end{highlights}
-        \end{onecolentry}
+    \entrySpace
 
-\vspace{0.10 cm}
+    \begin{onecolentry}
+        \mbox{\textbf{\textit{Yufan Zhou*}}}, \mbox{Haoyu Shen*}, \mbox{Huan Wang}
 
-       
-        \begin{twocolentry}{
-            \href{https://github.com/WiserZhou/WholesaleAndRetailSystem}{Wholesale System}
-        }
-            \textbf{Wholesale and Retail Management System}\end{twocolentry}
+        \entrySpace
 
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Designed for wholesalers and retailers, featuring a wide range of functionalities including user, department, role, and menu management, along with order, product, and supplier management, all supported by Vue, Spring Boot, Redis, and JWT for efficient multi-terminal authentication and system configuration.
-                \item Tools Used: Java, XML, Spring Boot, Redis, Vue
-            \end{highlights}
-            
-        \end{onecolentry}
+        \begin{highlights}
+            \item Proposed a feedback-driven latent interpolation framework for concept blending, improving semantic coherence and output diversity.
+            \item Addressed concept blending between semantically distant and geometrically dissimilar concepts to produce meaningful, visually cohesive generations.
+        \end{highlights}
+    \end{onecolentry}
 
-    \section{Award}
+    \blockSpace
 
-        \begin{onecolentry}
-            \begin{highlights}
-                \item National Scholarship
-                \item Finalist, Mathematical Contest in Modeling
-                \item National Third Prize in Computer Design Contest
-                \item National Third Prize in Physics Experiment Competition
-                \item First Prize, the Olympic Mathematics Competition
-                \item First-Class Scholarship
-                \item Huawei Smart Base Scholarship
-                \item Second Prize in Software Innovation
-                \item Bronze Medal, ACM Programming Contest for Freshmen
-                \item Second Prize in the Blue Bridge Cup
-                \item Third Prize in the China College Students Service Outsourcing Innovation and Entrepreneurship Competition 
-                \item Third Prize in the Artificial Intelligence Competition  
-                \item Third Prize in the Internet+ Competition 
-                \item Tencent AI Introductory Course Certificate  
-                \item Excellent League Member
-                \item Outstanding Individual in Social Practice
-            \end{highlights}
-        \end{onecolentry}
+    \begin{twocolentry}{ICLR 2025}
+        \textbf{Masked Temporal Interpolation Diffusion for Procedure Planning in Instructional Videos}
+    \end{twocolentry}
 
-        \vspace{0.2 cm}
+    \entrySpace
 
+    \begin{onecolentry}
+        \mbox{\textbf{\textit{Yufan Zhou}}}, \mbox{Zhaobo Qi}, \mbox{Lingshuai Lin}, \mbox{Junqi Jing}, \mbox{Tingting Chai}, \mbox{Beichen Zhang}, \mbox{Shuhui Wang}, \mbox{Weigang Zhang}
 
-% • First Prize of Olympic Mathematics Competition
-% • Bronze Medal, ACM Programming Contest for Freshmen (2022)
-% • Second Prize, National University Students Mathematical Modeling Contest
-% • Third Prize, Ali AI Higher School - Large Modeling Technology and Industry Trends (HITWH)
-% • Star of Computing - Individual Award for Overall Excellence
-% • Star of Computing - Outstanding Student Leader
-% • Second People’s Scholarship, Single Scholarship for Social Work Excellence
-% • China Software Industry Association Large Model Application Developer (project leader exempted from exam)
-% • Outstanding Individual in Social Practice of University’s Top Ten Practice Team
-% • Outstanding Individual in Class Social Practice
-% • Outstanding Member, University Youth League (2023-2024)
-% • Outstanding Officer, Science and Innovation Center
-% • Outstanding Participant, Gwanghee Youth League School
+        \entrySpace
 
-% • 奥林匹克数学竞赛二等奖
-% • ACM编程竞赛新生组铜奖（2023）
-% • 全国大学生数学建模竞赛二等奖
-% • 阿里AI高校-大型建模技术与行业趋势（HITWH）三等奖
-% • 计算之星 - 综合优秀个人奖
-% • 计算之星 - 优秀学生领导者
-% • 第二人民奖学金，社会工作优秀单项奖
-% • 中国软件行业协会大型模型应用开发者（项目负责人免试）
-% • 大学社会实践十佳实践团队优秀个人
-% • 班级社会实践优秀个人
-% • 优秀会员，大学青年团（2023-2024）
-% • 优秀干事，科技创新中心
-% • 优秀参与者，光辉青年团学校
+        \begin{highlights}
+            \item Proposed a latent temporal interpolation module to generate intermediate features and strengthen visual supervision with richer mid-state information.
+            \item Introduced a task-adaptive masked proximity loss to improve temporal coherence and suppress irrelevant action predictions in instructional video procedure planning.
+        \end{highlights}
+    \end{onecolentry}
 
+    \section{Selected Projects}
+
+    \begin{twocolentry}{\href{https://github.com/WiserZhou/QA-question}{QA-question}}
+        \textbf{LLM Agent for Virtual Digital Person}
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Built a RAG-based LLM agent for city travel Q\&A, with Vue.js and Android interfaces and an animated virtual presenter for interactive explanation.
+            \item \textbf{Tech:} Python, PyTorch, Vue, JavaScript
+        \end{highlights}
+    \end{onecolentry}
+
+    \blockSpace
+
+    \begin{twocolentry}{\href{https://github.com/WiserZhou/AccessibilityService}{AutoDroid}}
+        \textbf{AutoDroid for AccessibilityService}
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Developed an Android automation assistant based on large language models and accessibility services, supporting cross-app task execution with privacy-aware interaction design.
+            \item \textbf{Tech:} Java, XML, Android
+        \end{highlights}
+    \end{onecolentry}
+
+    \blockSpace
+
+    \begin{twocolentry}{\href{https://github.com/WiserZhou/Simple-Paging-Browser-Framework}{Paging-Browser}}
+        \textbf{Simple Paging Browser Framework}
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Implemented a Qt-based pagination browser with web browsing, bookmark management, and visual effect handling.
+            \item \textbf{Tech:} Qt, C++, MySQL
+        \end{highlights}
+    \end{onecolentry}
+
+    \blockSpace
+
+    \begin{twocolentry}{\href{https://github.com/WiserZhou/WholesaleAndRetailSystem}{Wholesale System}}
+        \textbf{Wholesale and Retail Management System}
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Built a wholesale and retail management system covering users, roles, departments, menus, orders, products, suppliers, and multi-terminal authentication.
+            \item \textbf{Tech:} Java, XML, Spring Boot, Redis, Vue
+        \end{highlights}
+    \end{onecolentry}
+
+    \section{Selected Honors \& Awards}
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item National Scholarship
+            \item First-Class Scholarship; Huawei Smart Base Scholarship; BYD Scholarship
+            \item Finalist, Mathematical Contest in Modeling; First Prize, Mathematics Olympiad
+            \item National Third Prize, Computer Design Contest; National Third Prize, Physics Experiment Competition
+            \item Second Prize, Software Innovation Competition; Second Prize, Blue Bridge Cup; Bronze Award, Freshman ACM Programming Contest
+            \item Third Prize, Artificial Intelligence Competition; Provincial Third Prize, China Service Outsourcing Innovation and Entrepreneurship Competition
+            \item Outstanding Individual in Social Practice
+        \end{highlights}
+    \end{onecolentry}
 \end{document}

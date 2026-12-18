@@ -133,6 +133,10 @@
         \contactItem{\faIcon{globe}}{\hrefWithoutArrow{https://wiserzhou.github.io/}{wiserzhou.github.io}}
         \contactSep
         \contactItem{\faIcon{github}}{\hrefWithoutArrow{https://github.com/WiserZhou}{github.com/WiserZhou}}
+
+        \vspace{6pt}
+
+        {\small\color{primaryColor}\textbf{Humanoid Robotics \,$\cdot$\, Embodied AI \,$\cdot$\, Human-to-Robot Motion Transfer \,$\cdot$\, 3D Vision}}
     \end{header}
 
     \vspace{0.08cm}
@@ -148,7 +152,7 @@
     \begin{onecolentry}
         \begin{highlights}
             \item Advisor: Prof. Difan Zou
-            \item Research interests: 3D vision, object-centric perception, 6D pose estimation, and humanoid robotics
+            \item Research interests: humanoid robotics, embodied AI, human--object interactions, robot learning from humans, and 3D perception (6D pose estimation, 3D reconstruction)
         \end{highlights}
     \end{onecolentry}
 
@@ -163,7 +167,7 @@
     \begin{onecolentry}
         \begin{highlights}
             \item B.E. with honors; GPA: 3.9/4.0 (94.77/100); Rank: 2/231; advised by Prof. Weigang Zhang and Prof. Shuhui Wang
-            \item \textbf{Technical Skills:} Python, Java, C/C++, PyTorch, Linux, Software Development
+            \item \textbf{Technical Skills:} Python, PyTorch, MuJoCo, C/C++, Linux, Blender; motion retargeting, physics-based validation and rendering
         \end{highlights}
     \end{onecolentry}
 
@@ -177,7 +181,9 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Working on humanoid robotics, including human-to-robot motion transfer and physically plausible whole-body behaviors.
+            \item Humanoid robotics research on human-to-robot motion transfer, whole-body motion generation, and physically plausible robot behaviors.
+            \item Built a humanoid ``walk-then-pick'' motion synthesis pipeline: scene-aware matching from human motion capture for locomotion, generative grasp trajectories retargeted to the robot, episode stitching, collision checking, and MuJoCo physics replay validation.
+            \item Developed HumanPlus joint reconstruction from bimanual (stereo + IMU) recordings, recovering scene, manipulated object shape and trajectory, hands, and human motion for robot learning from humans.
         \end{highlights}
     \end{onecolentry}
 
@@ -191,7 +197,7 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Worked on generative image synthesis, with a focus on personalization, synthetic data construction for distillation, scalable data expansion, and concept blending.
+            \item Generative image synthesis for personalization, scalable synthetic data construction, and concept blending.
         \end{highlights}
     \end{onecolentry}
 
@@ -205,7 +211,7 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Researched part-aware 3D generation, focusing on semantic part decomposition, structural cohesion, and controllable multi-part 3D asset synthesis.
+            \item Part-aware 3D generation for controllable multi-part 3D assets (OmniPart).
         \end{highlights}
     \end{onecolentry}
 
@@ -219,7 +225,7 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Developed 3D generation and reconstruction pipelines for 6D pose estimation, connecting generative priors, geometric correspondence, and object pose recovery.
+            \item 3D generation and reconstruction pipelines for object-centric 6D pose estimation (Volume Pose Transformer).
         \end{highlights}
     \end{onecolentry}
 
@@ -303,63 +309,78 @@
         \end{highlights}
     \end{onecolentry}
 
-    \section{Selected Projects}
+    \section{Selected Projects: Humanoid Robotics \& Embodied AI}
 
-    \begin{twocolentry}{\href{https://github.com/WiserZhou/QA-question}{QA-question}}
-        \textbf{LLM Agent for Virtual Digital Person}
+    \begin{twocolentry}{\href{https://github.com/WiserZhou/humanoid-motion-syn}{humanoid-motion-syn}}
+        \textbf{Humanoid Motion Synthesis (Walk-then-Pick Pipeline)}
     \end{twocolentry}
 
     \entrySpace
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Built a RAG-based LLM agent for city travel Q\&A, with Vue.js and Android interfaces and an animated virtual presenter for interactive explanation.
-            \item \textbf{Tech:} Python, PyTorch, Vue, JavaScript
+            \item End-to-end data synthesis for humanoid robots: scene-aware locomotion matching from human motion capture, generative grasp generation and retargeting, episode stitching, penetration checks, and MuJoCo physics replay with release gates.
+            \item \textbf{Tech:} Python, MuJoCo, motion retargeting, Kimodo
         \end{highlights}
     \end{onecolentry}
 
     \blockSpace
 
-    \begin{twocolentry}{\href{https://github.com/WiserZhou/AccessibilityService}{AutoDroid}}
-        \textbf{AutoDroid for AccessibilityService}
+    \begin{twocolentry}{\href{https://github.com/WiserZhou/humanplus-recon}{humanplus-recon}}
+        \textbf{HumanPlus Joint Reconstruction for Robot Learning from Human Videos}
     \end{twocolentry}
 
     \entrySpace
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Developed an Android automation assistant based on large language models and accessibility services, supporting cross-app task execution with privacy-aware interaction design.
-            \item \textbf{Tech:} Java, XML, Android
+            \item Jointly reconstructs scene, manipulated object shape and trajectory, hands, and human body from stereo + IMU HumanPlus recordings, producing motion and interaction data for humanoid imitation.
+            \item \textbf{Tech:} Python, PyTorch, multi-view fitting, SLAM/hand tracking
         \end{highlights}
     \end{onecolentry}
 
     \blockSpace
 
-    \begin{twocolentry}{\href{https://github.com/WiserZhou/Simple-Paging-Browser-Framework}{Paging-Browser}}
-        \textbf{Simple Paging Browser Framework}
+    \begin{twocolentry}{\href{https://github.com/WiserZhou/MotionMimicConstruction}{MotionMimicConstruction}}
+        \textbf{Scene-Constrained Humanoid Motion Generation \& Dynamics Validation}
     \end{twocolentry}
 
     \entrySpace
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Implemented a Qt-based pagination browser with web browsing, bookmark management, and visual effect handling.
-            \item \textbf{Tech:} Qt, C++, MySQL
+            \item Few-shot scene-constrained motion generation, G1 tracker dynamics validation in MuJoCo, and data production for navigation, low-position, and tabletop reaching tasks; HumanPlus-to-G1 retargeting with rendering.
+            \item \textbf{Tech:} Python, MuJoCo, retargeting, Blender
         \end{highlights}
     \end{onecolentry}
 
     \blockSpace
 
-    \begin{twocolentry}{\href{https://github.com/WiserZhou/WholesaleAndRetailSystem}{Wholesale System}}
-        \textbf{Wholesale and Retail Management System}
+    \begin{twocolentry}{\href{https://github.com/WiserZhou/GTA}{GTA}}
+        \textbf{G1 Humanoid Simulation Synchronization \& Rendering}
     \end{twocolentry}
 
     \entrySpace
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Built a wholesale and retail management system covering users, roles, departments, menus, orders, products, suppliers, and multi-terminal authentication.
-            \item \textbf{Tech:} Java, XML, Spring Boot, Redis, Vue
+            \item Synchronizes G1 + RH56 simulation trajectories with a game client for robot display, camera views, and high-resolution scene rendering; includes MuJoCo controller, plugin, and trajectory validation.
+            \item \textbf{Tech:} Python, MuJoCo, C/C++, Lua
+        \end{highlights}
+    \end{onecolentry}
+
+    \blockSpace
+
+    \begin{twocolentry}{\href{https://github.com/WiserZhou/QA-question}{QA-question}, \href{https://github.com/WiserZhou/AccessibilityService}{AutoDroid}}
+        \textbf{LLM Agents: Virtual Presenter \& Android Automation}
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Built a RAG-based LLM agent for city travel Q\&A with an animated virtual presenter, and an LLM + accessibility-service Android automation assistant for cross-app tasks.
+            \item \textbf{Tech:} Python, PyTorch, Java, Vue, Android
         \end{highlights}
     \end{onecolentry}
 

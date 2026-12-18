@@ -68,7 +68,7 @@
     {}
     [\vspace{2pt}{\color{ruleGray}\titlerule[0.7pt]}]
 
-\titlespacing{\section}{0pt}{0.28cm}{0.16cm}
+\titlespacing{\section}{0pt}{0.18cm}{0.10cm}
 
 \renewcommand\labelitemi{\textcolor{primaryColor}{$\vcenter{\hbox{\small$\bullet$}}$}}
 
@@ -114,8 +114,8 @@
 \newcommand{\hrefWithoutArrow}[2]{\href{#1}{#2}}
 \newcommand{\contactSep}{\hspace{0.35em}{\color{ruleGray}|}\hspace{0.35em}}
 \newcommand{\contactItem}[2]{\mbox{\textcolor{primaryColor}{#1}\hspace{0.22em}#2}}
-\newcommand{\entrySpace}{\vspace{0.14cm}}
-\newcommand{\blockSpace}{\vspace{0.22cm}}
+\newcommand{\entrySpace}{\vspace{0.08cm}}
+\newcommand{\blockSpace}{\vspace{0.12cm}}
 
 \begin{document}
     \begin{header}
@@ -181,9 +181,9 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Humanoid robotics research on human-to-robot motion transfer, whole-body motion generation, and physically plausible robot behaviors.
-            \item Built a humanoid ``walk-then-pick'' motion synthesis pipeline: scene-aware matching from human motion capture for locomotion, generative grasp trajectories retargeted to the robot, episode stitching, collision checking, and MuJoCo physics replay validation.
-            \item Developed HumanPlus joint reconstruction from bimanual (stereo + IMU) recordings, recovering scene, manipulated object shape and trajectory, hands, and human motion for robot learning from humans.
+            \item Humanoid robotics research on human-to-robot motion transfer, whole-body motion generation, and real-world adaptation of motion trackers (URA, CVPR 2027 under review).
+            \item Built a humanoid ``walk-then-pick'' motion synthesis pipeline: scene-aware locomotion matching from human mocap, generative grasp trajectories retargeted to the robot, stitching, collision checking, and MuJoCo physics validation.
+            \item Developed HumanPlus joint reconstruction from stereo + IMU recordings, recovering scene, object shape and trajectory, hands, and human motion for robot learning from humans.
         \end{highlights}
     \end{onecolentry}
 
@@ -234,6 +234,27 @@
     \begin{onecolentry}
         \small\textit{* Equal contribution.}
     \end{onecolentry}
+
+    \begin{twocolentry}{CVPR 2027 (under review)}
+        \textbf{URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes}
+    \end{twocolentry}
+
+    \entrySpace
+
+    \begin{onecolentry}
+        \mbox{Haozhe Jia*}, \mbox{\textbf{\textit{Yufan Zhou*}}}, \mbox{Chunlin Peng*}, \mbox{Youcheng Fan*}
+
+        \entrySpace
+
+        \begin{highlights}
+            \item Proposed URA, a framework that keeps a privilege-free World--Action--Value (WAV) transformer pretrained across 61 humanoids ($\sim$8,000 robot-hours) on the robot and adapts deployed motion trackers from 5--10 minutes of real rollouts without returning to the simulator.
+            \item Designed a unified WAV transformer that infers dynamics from a 50-step proprioceptive history and a dimensionless physical descriptor (RMA-style auxiliary loss); one zero-shot actor controls 61 training and 97 unseen bodies via a shared 31-slot joint interface.
+            \item On healthy and aged Unitree G1, 5--10 minutes of rollouts reduce held-out global tracking error by 5--21\% across all 12 hardware settings (69\% for a hard-dance specialist from 4 minutes); in simulation, URA recovers failing aerial flips and reduces worn-joint dynamics error by 37.9\% over a single-robot world model (30$\times$ larger return gains).
+            \item Built the project website and demonstration materials (figures, real-robot comparisons, simulation rollouts, and project film).
+        \end{highlights}
+    \end{onecolentry}
+
+    \blockSpace
 
     \begin{twocolentry}{\href{https://wiserzhou.github.io/vpt-project-page/}{arXiv 2026}}
         \textbf{Volume Pose Transformer: Ambiguity-Aware Volumetric Correspondence for 6D Pose Estimation}
@@ -319,8 +340,7 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item End-to-end data synthesis for humanoid robots: scene-aware locomotion matching from human motion capture, generative grasp generation and retargeting, episode stitching, penetration checks, and MuJoCo physics replay with release gates.
-            \item \textbf{Tech:} Python, MuJoCo, motion retargeting, Kimodo
+            \item End-to-end data synthesis for humanoid robots: scene-aware locomotion matching from mocap, generative grasp generation and retargeting, stitching, penetration checks, and MuJoCo physics replay.
         \end{highlights}
     \end{onecolentry}
 
@@ -334,8 +354,7 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Jointly reconstructs scene, manipulated object shape and trajectory, hands, and human body from stereo + IMU HumanPlus recordings, producing motion and interaction data for humanoid imitation.
-            \item \textbf{Tech:} Python, PyTorch, multi-view fitting, SLAM/hand tracking
+            \item Jointly reconstructs scene, manipulated object shape and trajectory, hands, and human body from stereo + IMU HumanPlus recordings for humanoid imitation.
         \end{highlights}
     \end{onecolentry}
 
@@ -349,8 +368,7 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Few-shot scene-constrained motion generation, G1 tracker dynamics validation in MuJoCo, and data production for navigation, low-position, and tabletop reaching tasks; HumanPlus-to-G1 retargeting with rendering.
-            \item \textbf{Tech:} Python, MuJoCo, retargeting, Blender
+            \item Few-shot scene-constrained motion generation and G1 tracker dynamics validation in MuJoCo for navigation, low-position, and tabletop reaching; HumanPlus-to-G1 retargeting and rendering.
         \end{highlights}
     \end{onecolentry}
 
@@ -364,8 +382,7 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item Synchronizes G1 + RH56 simulation trajectories with a game client for robot display, camera views, and high-resolution scene rendering; includes MuJoCo controller, plugin, and trajectory validation.
-            \item \textbf{Tech:} Python, MuJoCo, C/C++, Lua
+            \item Synchronizes G1 + RH56 simulation trajectories with a game client for robot display, camera views, and high-resolution rendering; includes MuJoCo controller and plugin.
         \end{highlights}
     \end{onecolentry}
 
@@ -388,13 +405,11 @@
 
     \begin{onecolentry}
         \begin{highlights}
-            \item National Scholarship
-            \item First-Class Scholarship; Huawei Smart Base Scholarship; BYD Scholarship
-            \item Finalist, Mathematical Contest in Modeling; First Prize, Mathematics Olympiad
-            \item National Third Prize, Computer Design Contest; National Third Prize, Physics Experiment Competition
-            \item Second Prize, Software Innovation Competition; Second Prize, Blue Bridge Cup; Bronze Award, Freshman ACM Programming Contest
-            \item Third Prize, Artificial Intelligence Competition; Provincial Third Prize, China Service Outsourcing Innovation and Entrepreneurship Competition
-            \item Outstanding Individual in Social Practice
+            \item National Scholarship; First-Class, Huawei Smart Base, BYD Scholarships
+            \item Finalist, MCM/ICM; First Prize, Mathematics Olympiad
+            \item National Third Prize, Computer Design \& Physics Experiment Competitions; Third Prize, AI Competition
+            \item Second Prize, Software Innovation \& Blue Bridge Cup; Bronze Award, Freshman ACM Contest
+            \item Provincial Third Prize, China Service Outsourcing Competition; Outstanding Individual in Social Practice
         \end{highlights}
     \end{onecolentry}
 \end{document}
